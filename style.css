@@ -1,0 +1,158 @@
+/* Immigrant Docs static pages. One stylesheet, system fonts only, no external resources, no JavaScript. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #55555c;
+  --line: #d6d6dc;
+  --card: #f4f4f7;
+  --link: #0a4fb3;
+  --ph-bg: #ffe066;
+  --ph-fg: #1a1a1a;
+  --ph-edge: #8a6d00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214;
+    --fg: #ececf0;
+    --muted: #a9a9b3;
+    --line: #36363d;
+    --card: #1c1c21;
+    --link: #8ab8ff;
+    --ph-bg: #ffe066;
+    --ph-fg: #1a1a1a;
+    --ph-edge: #ffe066;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) 3rem max(1rem, env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+:lang(zh-Hans) {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+:lang(zh-Hant) {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+
+a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Header: brand, page links, language links */
+header.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header.site .brand {
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+
+header.site nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+}
+
+header.site nav.lang { margin-left: auto; }
+
+header.site nav a {
+  padding: 0.5rem 0.5rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+header.site nav a[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--fg);
+}
+
+/* Headings and text */
+h1 { font-size: 1.65rem; line-height: 1.3; margin: 0 0 1rem; }
+h2 { font-size: 1.25rem; line-height: 1.35; margin: 2.25rem 0 0.5rem; }
+h3 { font-size: 1.075rem; line-height: 1.4; margin: 1.75rem 0 0.4rem; }
+
+p { margin: 0.75rem 0; }
+ul { margin: 0.75rem 0; padding-left: 1.4rem; }
+li { margin: 0.4rem 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  background: var(--card);
+  padding: 0.05em 0.3em;
+  border-radius: 0.25em;
+}
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.25rem 0 1rem; }
+
+footer.doc-foot { color: var(--muted); font-size: 0.95rem; }
+
+.small { color: var(--muted); font-size: 0.95rem; }
+
+/* Placeholders the owner still has to fill in: high-contrast highlight, dashed edge */
+mark.ph {
+  background: var(--ph-bg);
+  color: var(--ph-fg);
+  padding: 0.05em 0.35em;
+  border-radius: 0.25em;
+  outline: 2px dashed var(--ph-edge);
+  outline-offset: 1px;
+  font-weight: 600;
+}
+
+/* Home page */
+main.home section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.25rem 1.1rem 1rem;
+  margin: 1rem 0;
+}
+
+main.home h2 { margin-top: 0.9rem; }
+
+ul.links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+ul.links li { margin: 0; }
+ul.links a { display: inline-block; padding: 0.5rem 0; font-weight: 600; }
+
+@media (max-width: 30rem) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.5rem; }
+  header.site nav.lang { margin-left: 0; width: 100%; }
+}
